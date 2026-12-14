@@ -1,0 +1,15 @@
+VS Code + IntelliJ - v0.14.0: entire search now includes trails by default. They come back as a new result type, trail (grouped projectTrail + changes), and they count toward total.
+-> VS Code src/core/search.ts readSearchPage and IntelliJ core/.../cli/SearchResults.kt skip unknown types, so nothing crashes. But trail hits take slots in each --limit page (25 in VS Code, 20 in IntelliJ), so pages show fewer hits. IntelliJ's SearchDirectory.kt also shows total/total_pages, which now count trails it never displays.
+Fix: pass --types checkpoints,commits,sessions on CLI 0.14.0+ only, because older CLIs reject the flag. Or render trail hits. Verify by running a search in a repo that has trails.
+
+Add this fix and prep for release.
+
+---
+
+<task-notification>
+<task-id>bmpt59sd3</task-id>
+<tool-use-id>toolu_01Q9J8sjQpTHK2djNbhQjqtA</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-abhi-Documents-entire-vscode--claude-worktrees-gifted-noether-eb2cb6/950dd9df-965d-4348-920f-3c33fcf5f47c/tasks/bmpt59sd3.output</output-file>
+<status>completed</status>
+<summary>Background command "Install the project's dependencies from the lockfile" completed (exit code 0)</summary>
+</task-notification>

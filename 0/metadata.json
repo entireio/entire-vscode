@@ -1,0 +1,89 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M9TPYR0GF8ECD2W0XSYR4SVN",
+  "session_id": "950dd9df-965d-4348-920f-3c33fcf5f47c",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T16:42:45.804664Z",
+  "branch": "claude/gifted-noether-eb2cb6",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".vscode-test.mjs",
+    "CHANGELOG.md",
+    "README.md",
+    "src/core/cliLocator.ts",
+    "src/core/entireCli.ts",
+    "src/core/search.ts",
+    "src/ext/searchPicker.ts",
+    "test/integration/extension.test.cjs",
+    "test/integration/search.test.cjs",
+    "test/unit/cliLocator.test.ts",
+    "test/unit/entireCli.test.ts",
+    "test/unit/search.test.ts"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "2d149f9a11b0",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 182089,
+    "cache_read_tokens": 3354989,
+    "output_tokens": 33327,
+    "api_call_count": 19
+  },
+  "session_token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 182089,
+    "cache_read_tokens": 3354989,
+    "output_tokens": 33327,
+    "api_call_count": 19
+  },
+  "redaction": {
+    "replacements": 7,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 6,
+      "key_context": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01BWLgS3gzgDn4XEbXZ86UpB",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "entire-elements-of-style"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "2d149f9a11b0",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 246,
+        "end": 247,
+        "entry_ids": [
+          "4e6a7d5a-93d5-474a-af96-6409f0f9fc2f"
+        ],
+        "tool_use_id": "toolu_01BWLgS3gzgDn4XEbXZ86UpB"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01BWLgS3gzgDn4XEbXZ86UpB"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: entire-elements-of-style",
+        "default_collapsed": true
+      }
+    }
+  ]
+}

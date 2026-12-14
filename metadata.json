@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M9TPYR0GF8ECD2W0XSYR4SVN",
+  "strategy": "manual-commit",
+  "branch": "claude/gifted-noether-eb2cb6",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".vscode-test.mjs",
+    "CHANGELOG.md",
+    "README.md",
+    "src/core/cliLocator.ts",
+    "src/core/entireCli.ts",
+    "src/core/search.ts",
+    "src/ext/searchPicker.ts",
+    "test/integration/extension.test.cjs",
+    "test/integration/search.test.cjs",
+    "test/unit/cliLocator.test.ts",
+    "test/unit/entireCli.test.ts",
+    "test/unit/search.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 182089,
+    "cache_read_tokens": 3354989,
+    "output_tokens": 33327,
+    "api_call_count": 19
+  },
+  "redaction": {
+    "replacements": 7,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 6,
+      "key_context": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
