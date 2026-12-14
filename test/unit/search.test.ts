@@ -117,6 +117,15 @@ describe('readSearchPage', () => {
       page([
         { type: 'pr', data: { id: 1, title: 'A pull request' } },
         { type: 'repo', data: { id: 'entireio/entire-vscode' } },
+        // A trail, as CLI 0.14.0 returns it. The extension matches trails itself.
+        {
+          type: 'trail',
+          data: {
+            projectTrail: { id: '01JTRAIL0000000000000000AA', number: 42, title: 'Token refresh redesign', status: 'closed' },
+            changes: [{ id: '01JCHANGE000000000000000BB', number: 3, title: 'Refresh the token', status: 'draft' }],
+          },
+          searchMeta: { tier: 1 },
+        },
         { type: 'commit', data: { commitSha: 'not-a-sha', commitSubject: 'x' } },
         { type: 'session', data: { sessionId: '--help' } },
         { type: 'session', data: { sessionId: SESSION, matchedCheckpointId: '--flag' } },

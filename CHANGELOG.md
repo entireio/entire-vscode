@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Search shows a full page of results from Entire's search service with Entire CLI 0.14.0 or later. From that version, `entire search` also returns trails. The picker matches trails itself and skipped those results, so each one took one of the 25 places on the page. The extension now passes `--types checkpoints,commits,sessions`, and leaves the flag out for an older CLI, which fails on it.
+
 ## 0.2.0
 
 - Search: Entire: Search, and a search button on the Checkpoints, Sessions, and Trails views, open a picker that searches as you type. It matches the checkpoints, sessions, and trails the views have read, and for a repository whose `origin` uses the `entire://` scheme it adds the checkpoints, commits, and sessions that Entire's search service ranks. It finds trails by number, title, description, phase, or branch. The `entire.search.hosted` setting turns off Entire's search.

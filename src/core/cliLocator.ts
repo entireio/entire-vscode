@@ -38,13 +38,33 @@ export function parseCliVersion(output: string): CliVersion | undefined {
   };
 }
 
-/** Pre-release builds of the minimum version count as supported. */
-export function isSupportedVersion(version: CliVersion): boolean {
+/** The first CLI whose `entire search` returns trails, and takes `--types` to leave them out. */
+const SEARCH_TYPES_CLI_VERSION: Readonly<Pick<CliVersion, 'major' | 'minor' | 'patch'>> = {
+  major: 0,
+  minor: 14,
+  patch: 0,
+};
+
+/** A build from source counts as the newest release, and a pre-release counts as the release it leads to. */
+function atLeast(version: CliVersion, least: Readonly<Pick<CliVersion, 'major' | 'minor' | 'patch'>>): boolean {
   if (version.development) return true;
-  const { major, minor, patch } = MIN_CLI_VERSION;
+  const { major, minor, patch } = least;
   if (version.major !== major) return version.major > major;
   if (version.minor !== minor) return version.minor > minor;
   return version.patch >= patch;
+}
+
+/** Pre-release builds of the minimum version count as supported. */
+export function isSupportedVersion(version: CliVersion): boolean {
+  return atLeast(version, MIN_CLI_VERSION);
+}
+
+/**
+ * Whether `entire search` takes `--types`. An older CLI fails on the flag, so
+ * the extension passes it only when this says so.
+ */
+export function supportsSearchTypes(version: CliVersion): boolean {
+  return atLeast(version, SEARCH_TYPES_CLI_VERSION);
 }
 
 export type CliSource = 'setting' | 'path' | 'known' | 'shell';

@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { PAGE_SIZE } from '../core/checkpointIndex';
+import { supportsSearchTypes } from '../core/cliLocator';
 import type { Failure } from '../core/errors';
 import { headline, joinParts, relativeTime, truncate } from '../core/format';
 import type { CheckpointRow, TrailSummary } from '../core/schemas';
@@ -175,9 +176,12 @@ export class SearchEngine {
       return { groups, hints: [] };
     }
     const failures: Failure[] = [];
+    // Without --types, the trails a newer CLI returns fill places on the page, and the picker matches trails itself.
+    const version = this.manager.cliVersion;
+    const limitTypes = version !== undefined && supportsSearchTypes(version);
     await Promise.all(
       repos.map(async (repo) => {
-        const page = await cli.search(repo.root, query, HOSTED_LIMIT, signal);
+        const page = await cli.search(repo.root, query, HOSTED_LIMIT, { limitTypes, ...(signal ? { signal } : {}) });
         if (!page.ok) {
           if (page.failure.kind === 'aborted') return;
           failures.push(page.failure);

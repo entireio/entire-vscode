@@ -12,7 +12,7 @@ import {
   type RemoteCheckpoint,
   type RemoteSessionPage,
 } from './remoteSessions';
-import { readSearchPage, searchQuery, type SearchPage } from './search';
+import { HOSTED_SEARCH_TYPES, readSearchPage, searchQuery, type SearchPage } from './search';
 import { startServer, type RunningServer, type StartServer } from './serverProcess';
 import {
   readAuthStatus,
@@ -46,6 +46,12 @@ interface RunOptions {
   stdoutFile?: string;
   /** Share one process between identical calls. Only for calls that take no signal. */
   dedupe?: boolean;
+}
+
+export interface SearchOptions {
+  /** Ask for checkpoints, commits, and sessions only. For CLI 0.14.0 or later. */
+  limitTypes?: boolean;
+  signal?: AbortSignal;
 }
 
 /** Most text the CLI's rendered transcript view may return. Raw transcripts go to a file and have no limit. */
@@ -326,14 +332,19 @@ export class EntireCli {
    * Entire's search service, best match first. The query goes after `--`,
    * so nothing in it is read as a flag. The CLI scopes the search to the
    * repository of the `origin` remote of `cwd`.
+   *
+   * `limitTypes` passes `--types`, so that the page holds only the kinds of
+   * result the extension reads. A CLI older than 0.14.0 fails on the flag:
+   * the caller sets it only when `supportsSearchTypes` allows.
    */
-  async search(cwd: string, query: string, limit: number, signal?: AbortSignal): Promise<Result<SearchPage>> {
+  async search(cwd: string, query: string, limit: number, options: SearchOptions = {}): Promise<Result<SearchPage>> {
     const text = searchQuery(query);
     if (text === undefined) return fail('unexpectedOutput', 'That is not a search query.');
     if (!isCount(limit, 100)) return fail('unexpectedOutput', 'That is not a page size.');
-    const result = await this.run(cwd, ['search', '--json', '--limit', String(limit), '--', text], {
+    const types = options.limitTypes ? ['--types', HOSTED_SEARCH_TYPES.join(',')] : [];
+    const result = await this.run(cwd, ['search', '--json', '--limit', String(limit), ...types, '--', text], {
       timeoutMs: SEARCH_TIMEOUT_MS,
-      ...(signal ? { signal } : {}),
+      ...(options.signal ? { signal: options.signal } : {}),
     });
     return jsonResult(result, 'search Entire', readSearchPage, {
       remote: true,

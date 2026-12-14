@@ -144,7 +144,10 @@ suite('Entire search', () => {
     assert.deepEqual(results(closed).map((item) => item.target.number), [9002]);
     assert.equal(calls(`trail list --project gh/acme --repo gh/acme/widget --limit 50 --json`).length, before + 1);
     // Trails are never sent to Entire's search.
-    assert.deepEqual(calls('search --json --limit 25 -- #118'), []);
+    assert.deepEqual(
+      calls('search').filter((call) => call.endsWith(' -- #118')),
+      [],
+    );
   });
 
   test('opens a session that only Entire knows at the checkpoint that matched', async () => {

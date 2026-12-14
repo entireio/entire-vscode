@@ -132,7 +132,8 @@ const rawLargeTimes = 80_000;
 const SESSIONS_API = 'api --to cell /api/v1/repos/{repo_id}/sessions';
 
 const healthy = {
-  version: { stdout: 'Entire CLI 0.13.3\n' },
+  // 0.14.0 or later, so that the search asks with --types.
+  version: { stdout: 'Entire CLI 0.14.0\n' },
   [`checkpoint explain --checkpoint ${ids.refs} --transcript --session-index 0 --no-pager`]: { stdout: rawSmall },
   // What the CLI says, after asking the remote, about a checkpoint with no data.
   [`checkpoint explain --checkpoint ${ids.missing} --json --no-pager`]: {
@@ -652,7 +653,7 @@ const brainReplies = {
 // the fixture repository has, with its checkpoint, then a session that only
 // Entire knows, then a commit the clone has never fetched, and a pull
 // request, which the extension cannot open.
-const SEARCH_KEY = (query) => `search --json --limit 25 -- ${query}`;
+const SEARCH_KEY = (query) => `search --json --limit 25 --types checkpoints,commits,sessions -- ${query}`;
 const searchReplies = {
   [SEARCH_KEY('parser')]: json({
     results: [

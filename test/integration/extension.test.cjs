@@ -55,7 +55,7 @@ suite('Entire extension', () => {
   });
 
   test('uses the configured CLI and reads the repository', () => {
-    assert.equal(api.manager.cliVersion.raw, '0.13.3');
+    assert.equal(api.manager.cliVersion.raw, '0.14.0');
     assert.equal(repo.root, fixture.root);
     assert.deepEqual(repo.entireRepo, { forge: 'gh', owner: 'acme', repo: 'widget' });
   });
