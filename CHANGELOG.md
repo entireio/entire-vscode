@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - Search shows a full page of results from Entire's search service with Entire CLI 0.14.0 or later. From that version, `entire search` also returns trails. The picker matches trails itself and skipped those results, so each one took one of the 25 places on the page. The extension now passes `--types checkpoints,commits,sessions`, and leaves the flag out for an older CLI, which fails on it.
 
