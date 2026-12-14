@@ -433,6 +433,23 @@ describe('EntireCli against the fake CLI', () => {
       });
     });
 
+    it('asks for the kinds of result it reads, when told the CLI has --types', async () => {
+      scenario({ 'search --json --limit 25 --types checkpoints,commits,sessions -- parser': { stdout: JSON.stringify(PAGE) } });
+      const result = await cli.search(dir, 'parser', 25, { limitTypes: true });
+      expect(invocations()).toEqual([['search', '--json', '--limit', '25', '--types', 'checkpoints,commits,sessions', '--', 'parser']]);
+      expect(result.ok && result.value.hits.map((hit) => hit.kind)).toEqual(['commit', 'session']);
+    });
+
+    it('passes no --types unless told to, since a CLI older than 0.14.0 fails on the flag', async () => {
+      scenario({ 'search --json --limit 25 -- parser': { stdout: JSON.stringify(PAGE) } });
+      await cli.search(dir, 'parser', 25, { limitTypes: false });
+      await cli.search(dir, 'parser', 25, {});
+      expect(invocations()).toEqual([
+        ['search', '--json', '--limit', '25', '--', 'parser'],
+        ['search', '--json', '--limit', '25', '--', 'parser'],
+      ]);
+    });
+
     it('runs nothing for a query it cannot pass on one line, or a page size out of range', async () => {
       expect(!(await cli.search(dir, '   ', 10)).ok).toBe(true);
       expect(!(await cli.search(dir, 'two\nlines', 10)).ok).toBe(true);
@@ -456,7 +473,7 @@ describe('EntireCli against the fake CLI', () => {
     it('stops when the caller cancels', async () => {
       scenario({ 'search --json --limit 10 -- parser': { hang: true } });
       const controller = new AbortController();
-      const pending = cli.search(dir, 'parser', 10, controller.signal);
+      const pending = cli.search(dir, 'parser', 10, { signal: controller.signal });
       setTimeout(() => controller.abort(), 150);
       const result = await pending;
       expect(!result.ok && result.failure.kind).toBe('aborted');

@@ -11,6 +11,7 @@ import {
   locateCli,
   loginShellProbe,
   parseCliVersion,
+  supportsSearchTypes,
   type CliVersion,
   type LocateDeps,
 } from '../../src/core/cliLocator';
@@ -122,6 +123,27 @@ describe('isSupportedVersion', () => {
 
   it('does not support a pre-release of an older version', () => {
     expect(isSupportedVersion(version('0.11.9-rc.1'))).toBe(false);
+  });
+});
+
+describe('supportsSearchTypes', () => {
+  it.each(['0.14.0', '0.14.1', '0.15.0', '1.0.0'])('passes --types to %s', (text) => {
+    expect(supportsSearchTypes(version(text))).toBe(true);
+  });
+
+  it.each(['0.12.0', '0.13.4', '0.13.99'])('does not pass --types to %s, which fails on the flag', (text) => {
+    expect(supportsSearchTypes(version(text))).toBe(false);
+  });
+
+  it('counts a pre-release or a nightly build as the release its number names', () => {
+    expect(supportsSearchTypes(version('0.14.0-rc.1'))).toBe(true);
+    expect(supportsSearchTypes(version('0.14.1-nightly.202612131016.f8ab5d00e'))).toBe(true);
+    expect(supportsSearchTypes(version('0.13.8-nightly.202612120617.590bec163'))).toBe(false);
+  });
+
+  it('counts a development build as new', () => {
+    const dev = parseCliVersion('Entire CLI dev');
+    expect(dev && supportsSearchTypes(dev)).toBe(true);
   });
 });
 

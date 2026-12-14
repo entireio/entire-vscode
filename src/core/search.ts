@@ -5,8 +5,9 @@
  * `entire search --json`, ranks the checkpoints, commits, and sessions it
  * holds for the repository. The extension also matches what it has already
  * read: the commits and checkpoints of the branch, the sessions it knows,
- * and the trails. Trails have no search command, so they are only ever
- * matched here.
+ * and the trails. The extension reads the trails with `entire trail list`
+ * and matches them here. From CLI 0.14.0, `entire search` returns trails
+ * too, and the extension asks it to leave them out.
  */
 import type { TrailSummary } from './schemas';
 import { isCheckpointId, isCommitSha, isSessionId, parseCheckpointIds } from './trailers';
@@ -73,6 +74,14 @@ export interface SearchPage {
   /** How many results the service has in all, when it says. */
   total?: number;
 }
+
+/**
+ * The kinds of result `readSearchPage` keeps, as `entire search --types`
+ * names them. A result of any other kind fills a place on the page and is
+ * then skipped, so the extension asks for no other kind when the CLI has
+ * the flag.
+ */
+export const HOSTED_SEARCH_TYPES: readonly string[] = ['checkpoints', 'commits', 'sessions'];
 
 /** Longest query the extension passes to the CLI. */
 const MAX_QUERY = 500;
@@ -165,7 +174,8 @@ function readHit(type: string | undefined, data: Json, snippet: string | undefin
       snippet,
     });
   }
-  // Pull requests and repositories are not things the extension can open.
+  // Pull requests and repositories are not things the extension can open,
+  // and it matches trails itself.
   return undefined;
 }
 
